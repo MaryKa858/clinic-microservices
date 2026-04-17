@@ -1,0 +1,88 @@
+﻿@{
+    ViewData["Title"] = "Личный кабинет";
+    var patientName = ViewBag.PatientName ?? User.Identity?.Name ?? "Пациент";
+}
+
+<div class="text-center mb-5">
+    <h2 class="display-5 fw-bold text-primary">Добро пожаловать, @patientName!</h2>
+    <p class="lead text-muted">Управляйте своим здоровьем онлайн</p>
+</div>
+
+<div class="row g-4 justify-content-center">
+    <!-- Карточка "Мои записи" -->
+    <div class="col-md-4">
+        <div class="card feature-card text-center p-4" onclick="location.href='@Url.Action("Index", "Appointments")'">
+            <div class="card-body">
+                <div class="feature-icon text-primary">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <h4 class="card-title">Мои записи</h4>
+                <p class="card-text text-muted">
+                    Просмотр и управление вашими записями на прием
+                </p>
+                <span class="btn btn-outline-primary mt-2">Перейти →</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Карточка "Новая запись" -->
+    <div class="col-md-4">
+        <div class="card feature-card text-center p-4" onclick="location.href='@Url.Action("Create", "Appointments")'">
+            <div class="card-body">
+                <div class="feature-icon text-success">
+                    <i class="fas fa-plus-circle"></i>
+                </div>
+                <h4 class="card-title">Новая запись</h4>
+                <p class="card-text text-muted">
+                    Записаться на прием к врачу онлайн
+                </p>
+                <span class="btn btn-outline-success mt-2">Записаться →</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Карточка "Отзывы" -->
+    <div class="col-md-4">
+        <div class="card feature-card text-center p-4" onclick="location.href='@Url.Action("Index", "Appointments")'">
+            <div class="card-body">
+                <div class="feature-icon text-warning">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h4 class="card-title">Отзывы</h4>
+                <p class="card-text text-muted">
+                    Просмотр и написание отзывов о посещениях
+                </p>
+                <span class="btn btn-outline-warning mt-2">Перейти →</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h5 class="card-title text-primary">Быстрая запись</h5>
+                        <p class="card-text">Не нашли нужное время? Позвоните нам, и мы поможем!</p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <a href="tel:+74951234567" class="btn btn-primary btn-lg">
+                            <i class="fas fa-phone me-2"></i>+7 (495) 123-45-67
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Добавляем анимацию при наведении на карточки
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.cursor = 'pointer';
+        });
+    </script>
+}

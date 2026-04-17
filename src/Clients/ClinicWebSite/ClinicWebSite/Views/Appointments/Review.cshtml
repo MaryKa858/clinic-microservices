@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Оставить отзыв";
+    var appointment = ViewBag.Appointment as ClinicWebSite.Models.Appointment;
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">Оставить отзыв о приеме</h4>
+                </div>
+                <div class="card-body">
+                    @if (appointment != null)
+                    {
+                        <div class="alert alert-light mb-3">
+                            <strong>Дата:</strong> @appointment.FormattedDateTime<br />
+                            <strong>Врач:</strong> @appointment.DoctorFullName<br />
+                            <strong>Услуга:</strong> @appointment.ServiceName
+                        </div>
+                    }
+
+                    <form method="post">
+                        <input type="hidden" name="id" value="@(appointment?.Id)" />
+
+                        <div class="mb-3">
+                            <label class="form-label">Оценка *</label>
+                            <div>
+                                <div class="btn-group" role="group">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <button type="button" class="btn btn-outline-warning rating-star" data-rating="@i">★</button>
+                                    }
+                                </div>
+                                <input type="hidden" name="rating" id="rating" required />
+                            </div>
+                            <div class="form-text">Оцените качество обслуживания от 1 до 5 звезд</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="comment" class="form-label">Ваш отзыв</label>
+                            <textarea name="comment" class="form-control" rows="5" placeholder="Поделитесь впечатлениями о приеме..."></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Отправить отзыв</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.rating-star').click(function () {
+                var rating = $(this).data('rating');
+                $('#rating').val(rating);
+
+                $('.rating-star').removeClass('btn-warning').addClass('btn-outline-warning');
+                $('.rating-star').each(function (index) {
+                    if (index < rating) {
+                        $(this).removeClass('btn-outline-warning').addClass('btn-warning');
+                    }
+                });
+            });
+        });
+    </script>
+}

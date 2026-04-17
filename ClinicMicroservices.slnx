@@ -1,0 +1,36 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/ApiGateway/">
+    <Project Path="src/ApiGateway/ApiGateway/ApiGateway.csproj" />
+  </Folder>
+  <Folder Name="/src/Clients/">
+    <Project Path="src/Clients/PatientWeb/PatientWeb.csproj" />
+    <Project Path="src/Clients/WebClinic/WebClinic.csproj" />
+  </Folder>
+  <Folder Name="/src/Clients/ClinicDesktop/">
+    <Project Path="src/Clients/ClinicDesktop/ClinicDesktop/ClinicDesktop.csproj" />
+  </Folder>
+  <Folder Name="/src/Clients/ClinicWebSite/">
+    <Project Path="src/Clients/ClinicWebSite/ClinicWebSite/ClinicWebSite.csproj" />
+  </Folder>
+  <Folder Name="/src/Clients/PatientWeb/">
+    <Project Path="src/Clients/PatientWeb/PatientWeb/PatientWeb.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/">
+    <Project Path="src/Services/AppointmentService.API/AppointmentService.API.csproj" />
+    <Project Path="src/Services/AppointmentService.Core/AppointmentService.Core.csproj" />
+    <Project Path="src/Services/AppointmentService.Infrastructure/AppointmentService.Infrastructure.csproj" />
+    <Project Path="src/Services/DoctorService.API/DoctorService.API.csproj" />
+    <Project Path="src/Services/DoctorService.Core/DoctorService.Core.csproj" />
+    <Project Path="src/Services/DoctorService.Infrastructure/DoctorService.Infrastructure.csproj" />
+    <Project Path="src/Services/PatientService.API/PatientService.API.csproj" />
+    <Project Path="src/Services/PatientService.Core/PatientService.Core.csproj" />
+    <Project Path="src/Services/PatientService.Infrastructure/PatientService.Infrastructure.csproj" />
+    <Project Path="src/Services/ReviewService.API/ReviewService.API.csproj" />
+    <Project Path="src/Services/ReviewService.Core/ReviewService.Core.csproj" />
+    <Project Path="src/Services/ReviewService.Infrastructure/ReviewService.Infrastructure.csproj" />
+    <Project Path="src/Services/ServiceCatalog.API/ServiceCatalog.API.csproj" />
+    <Project Path="src/Services/ServiceCatalog.Core/ServiceCatalog.Core.csproj" />
+    <Project Path="src/Services/ServiceCatalog.Infrastructure/ServiceCatalog.Infrastructure.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,96 @@
+@model ClinicWebSite.Models.CreateAppointmentRequest
+@{
+    ViewData["Title"] = "Новая запись";
+    var doctors = ViewBag.Doctors as List<ClinicWebSite.Models.Doctor> ?? new List<ClinicWebSite.Models.Doctor>();
+    var services = ViewBag.Services as List<ClinicWebSite.Models.Service> ?? new List<ClinicWebSite.Models.Service>();
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Новая запись на прием</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="DoctorId" class="form-label">Врач</label>
+                            <select asp-for="DoctorId" class="form-select" required>
+                                <option value="">-- Выберите врача --</option>
+                                @foreach (var doctor in doctors)
+                                {
+                                    <option value="@doctor.Id">@doctor.FullName - @doctor.Specialization</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ServiceId" class="form-label">Услуга</label>
+                            <select asp-for="ServiceId" class="form-select" required>
+                                <option value="">-- Выберите услугу --</option>
+                                @foreach (var service in services)
+                                {
+                                    <option value="@service.Id">@service.Name - @service.DisplayPrice</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AppointmentDate" class="form-label">Дата</label>
+                            <input asp-for="AppointmentDate" type="date" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AppointmentTime" class="form-label">Время</label>
+                            <select asp-for="AppointmentTime" class="form-select" required>
+                                <option value="">-- Выберите время --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Notes" class="form-label">Примечания</label>
+                            <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">Записаться</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function loadAvailableSlots() {
+            var doctorId = $('#DoctorId').val();
+            var date = $('#AppointmentDate').val();
+
+            if (doctorId && date) {
+                $.get('/Appointments/GetAvailableSlots', { doctorId: doctorId, date: date }, function (data) {
+                    var select = $('#AppointmentTime');
+                    select.empty();
+                    select.append('<option value="">-- Выберите время --</option>');
+                    if (data && data.length > 0) {
+                        $.each(data, function (i, slot) {
+                            select.append('<option value="' + slot.time + '">' + slot.formattedTime + '</option>');
+                        });
+                    } else {
+                        select.append('<option value="">Нет свободного времени</option>');
+                    }
+                });
+            }
+        }
+
+        $(document).ready(function () {
+            $('#DoctorId, #AppointmentDate').change(loadAvailableSlots);
+        });
+    </script>
+}

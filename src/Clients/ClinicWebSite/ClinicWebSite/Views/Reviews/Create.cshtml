@@ -1,0 +1,100 @@
+@model ClinicWebSite.Models.ReviewViewModel
+@{
+    ViewData["Title"] = "Оставить отзыв";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0"><i class="fas fa-star me-2"></i>Оставить отзыв</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <p class="mb-1"><strong>Запись:</strong> @Model.AppointmentDate</p>
+                        <p class="mb-1"><strong>Врач:</strong> @Model.DoctorName</p>
+                        <p class="mb-0"><strong>Услуга:</strong> @Model.ServiceName</p>
+                    </div>
+
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="AppointmentId" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Ваша оценка *</label>
+                            <div class="star-rating d-flex justify-content-center mb-3">
+                                <input type="radio" id="star5" name="Rating" value="5" required />
+                                <label for="star5" class="fas fa-star"></label>
+                                <input type="radio" id="star4" name="Rating" value="4" />
+                                <label for="star4" class="fas fa-star"></label>
+                                <input type="radio" id="star3" name="Rating" value="3" />
+                                <label for="star3" class="fas fa-star"></label>
+                                <input type="radio" id="star2" name="Rating" value="2" />
+                                <label for="star2" class="fas fa-star"></label>
+                                <input type="radio" id="star1" name="Rating" value="1" />
+                                <label for="star1" class="fas fa-star"></label>
+                            </div>
+                            <span asp-validation-for="Rating" class="text-danger small d-block text-center"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Comment" class="form-label">Ваш комментарий</label>
+                            <textarea asp-for="Comment" class="form-control" rows="4"
+                                      placeholder="Расскажите о вашем опыте посещения..."></textarea>
+                            <span asp-validation-for="Comment" class="text-danger small"></span>
+                        </div>
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger small">
+                                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                {
+                                    <p class="mb-0">@error.ErrorMessage</p>
+                                }
+                            </div>
+                        }
+
+                        <button type="submit" class="btn btn-warning w-100 py-2">
+                            <i class="fas fa-paper-plane me-2"></i>Отправить отзыв
+                        </button>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3 bg-light">
+                    <a asp-controller="Appointments" asp-action="Index" class="text-decoration-none">
+                        <i class="fas fa-arrow-left me-1"></i>Вернуться к записям
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .star-rating {
+        flex-direction: row-reverse;
+        justify-content: center;
+        gap: 10px;
+    }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+            .star-rating label:hover,
+            .star-rating label:hover ~ label,
+            .star-rating input:checked ~ label {
+                color: #ffc107;
+            }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
